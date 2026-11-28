@@ -1,18 +1,7 @@
 # Hướng dẫn sửa website {ten} bằng Claude
 
 Bạn không cần biết lập trình. Chỉ cần **nói với Claude muốn đổi gì**, như nhắn tin cho một đồng nghiệp.
-
-## Lần đầu trên máy mới (làm một lần, khoảng 15 phút)
-
-1. **Cài Node.js:** vào [nodejs.org](https://nodejs.org), tải bản **LTS**, mở file vừa tải, bấm Tiếp tục cho tới hết.
-2. **Cài GitHub Desktop:** vào [desktop.github.com](https://desktop.github.com), tải về, cài, rồi đăng nhập tài khoản
-   GitHub đã được bên kỹ thuật mời vào website.
-3. **Lấy website về máy:** trong GitHub Desktop chọn **File → Clone repository**, chọn website {ten}, bấm
-   **Clone**. Nhớ thư mục nó lưu (mặc định trong Documents/GitHub).
-4. **Cài app Claude:** vào [claude.ai/download](https://claude.ai/download), tải về, cài, đăng nhập tài khoản Claude.
-5. **Mở website trong Claude:** trong app Claude chọn tab **Code**, chọn thư mục website vừa lấy về. App hỏi tin cậy
-   thư mục thì bấm **Trust**; hỏi cài bộ hướng dẫn **sua-web** thì bấm đồng ý.
-6. Gõ **"chào"**. Máy còn thiếu gì (Git, công cụ GitHub…), Claude sẽ nói và xin phép bạn trước khi cài.
+Máy đã được bên kỹ thuật cài sẵn; nếu Claude báo máy thiếu gì, cứ chuyển tin nhắn Claude soạn sẵn cho bên kỹ thuật.
 
 ## Mỗi lần sửa
 

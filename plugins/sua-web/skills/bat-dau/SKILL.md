@@ -15,9 +15,13 @@ web) → bỏ bước 1 và 3, dùng link xem thử sau khi gửi bản đề xu
 node ${CLAUDE_PLUGIN_ROOT}/scripts/kiem-tra-may.mjs
 ```
 
-Có dòng ❌ → nói người dùng thiếu gì, cài để làm gì, **hỏi đồng ý rồi mới cài**, theo
-[cai-dat-may.md](cai-dat-may.md). Thiếu `.claude/sua-web.json` → dự án chưa được thiết lập; báo người dùng liên hệ
-người phụ trách kỹ thuật, không tự tạo.
+Máy khách do người phụ trách kỹ thuật cài sẵn; khách **không** tự cài công cụ.
+
+- Dòng ❌ ở git / node / gh / gh đăng nhập / cấu hình sua-web → không hướng dẫn khách cài, không mở Terminal. Nói 1 câu
+  ("Máy đang thiếu một công cụ nên chưa gửi bản đề xuất được, bên kỹ thuật sẽ xử lý giúp bạn") và soạn sẵn tin nhắn ngắn
+  để khách gửi {nguoiPhuTrach}: thiếu gì (copy đúng dòng ❌), tên website, hệ điều hành. Trong lúc chờ, khách **vẫn sửa
+  và xem thử được** nếu Node + thư viện có sẵn; chỉ bước gửi / đăng phải đợi.
+- Người dùng tự nói mình là bên kỹ thuật, hoặc yêu cầu cài → làm theo [cai-dat-may.md](cai-dat-may.md), hỏi đồng ý trước.
 
 ## 2. Thư viện dự án
 

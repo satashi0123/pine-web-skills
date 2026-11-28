@@ -3,6 +3,13 @@
 Mỗi bản phát hành: tăng `version` trong `.claude-plugin/plugin.json` **và** thêm mục ở đầu file này. Dòng đầu mỗi mục
 viết bằng lời thường cho khách (Claude dùng nó để báo "có gì mới" đầu phiên); chi tiết kỹ thuật để sau.
 
+## 1.1.1
+
+Nếu máy thiếu công cụ, Claude soạn sẵn tin nhắn để bạn gửi bên kỹ thuật, bạn không phải tự cài gì.
+
+- bat-dau: máy khách do kỹ thuật cài sẵn; thiếu công cụ → báo + soạn tin cho người phụ trách thay vì hướng dẫn khách cài.
+- Mẫu HUONG-DAN: bỏ phần cài máy, chỉ còn cách sửa web.
+
 ## 1.1.0
 
 Bắt đầu dễ hơn: Claude cho bạn bấm chọn việc muốn làm, tự nhắc việc còn dở; đổi ảnh thì chọn từ danh sách; nói "đăng" một lần là Claude tự đợi, tự đăng và kiểm tra trang thật giúp bạn.
