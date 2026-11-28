@@ -1,0 +1,13 @@
+{
+  "ten": "Tên website",
+  "trangThat": "https://vidu.vn/",
+  "nhanhChinh": "main",
+  "linkXemThu": "https://{nhanh}-ten-worker.tai-khoan.workers.dev/",
+  "nguoiDungTuDang": true,
+  "nguoiPhuTrach": "bên kỹ thuật Pine Studio",
+  "lenhKiemTra": "npm run build",
+  "lenhChayThu": "npm run dev",
+  "preview": { "cauHinh": "landing", "cong": 4321 },
+  "thuMucAnh": "public",
+  "fileKichThuocAnh": "landing/data/anh.json"
+}

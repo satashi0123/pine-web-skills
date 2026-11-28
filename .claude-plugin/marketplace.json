@@ -1,0 +1,12 @@
+{
+  "name": "pine-web",
+  "description": "Bộ skill giúp khách tự cập nhật website (Astro) bằng cách nói chuyện với Claude",
+  "owner": { "name": "Pine Studio" },
+  "plugins": [
+    {
+      "name": "sua-web",
+      "source": "./plugins/sua-web",
+      "description": "Quy trình sửa nội dung website cho người không biết lập trình: xem thử, gửi bản đề xuất, đăng lên trang thật"
+    }
+  ]
+}

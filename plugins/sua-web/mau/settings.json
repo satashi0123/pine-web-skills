@@ -1,0 +1,49 @@
+{
+  "extraKnownMarketplaces": {
+    "pine-web": {
+      "source": { "source": "github", "repo": "satashi0123/pine-web-skills" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "sua-web@pine-web": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git --version)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git pull*)",
+      "Bash(git checkout -b *)",
+      "Bash(git switch *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push -u origin *)",
+      "Bash(git restore *)",
+      "Bash(node -v)",
+      "Bash(gh --version)",
+      "Bash(gh auth status)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)",
+      "Bash(npm install)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w * http://localhost:*)",
+      "Bash(open http://localhost:*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(git reset --hard*)",
+      "Bash(git * --no-verify*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)"
+    ]
+  }
+}

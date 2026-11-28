@@ -1,0 +1,13 @@
+{
+  "description": "Đầu phiên: nạp cấu hình website của dự án và báo khi skill vừa được cập nhật",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|resume",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/khoi-dong.mjs\"", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}
