@@ -43,14 +43,8 @@ Người chạy lệnh này là **người phụ trách kỹ thuật**, nói chu
 - `node ${CLAUDE_PLUGIN_ROOT}/scripts/khoi-dong.mjs` → in JSON có tên website.
 - Chạy `lenhKiemTra` cho chắc không phá build.
 
-## 4. Bộ cài đặt cho máy khách
+## 4. Báo lại
 
-`node ${CLAUDE_PLUGIN_ROOT}/scripts/tao-file-cai-dat.mjs --ra <thư mục ngoài repo, ví dụ ~/Desktop/bo-cai-dat-<repo>>`
-(tự lấy repo từ `git remote`, tên từ `.claude/sua-web.json`). Ra 1 file `.command` (Mac), 1 file `.cmd` (Windows),
-`Đọc trước.txt` và một file `.zip` để gửi khách. Không để bộ cài trong repo website.
-
-## 5. Báo lại
-
-Liệt kê file đã đổi và đường dẫn file `.zip` cài đặt. Nhắc người phụ trách: mời tài khoản GitHub của khách vào repo
-trước, rồi gửi file `.zip` và hẹn buổi bàn giao 15 phút (khách bấm đúp file cài, bấm Authorize trên GitHub, xong có
-lối tắt "Sửa website <tên>" trên màn hình).
+Liệt kê file đã đổi, nhắc: khách cần **mở lại Claude Code trong thư mục dự án và bấm tin cậy thư mục (trust)**, rồi
+đồng ý cài plugin `sua-web@pine-web` khi được hỏi (hoặc `/plugin` → cài). Kho skill private thì máy khách cần
+`gh auth login` + `gh auth setup-git` để nhận bản cập nhật tự động.

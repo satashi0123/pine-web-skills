@@ -3,14 +3,6 @@
 Mỗi bản phát hành: tăng `version` trong `.claude-plugin/plugin.json` **và** thêm mục ở đầu file này. Dòng đầu mỗi mục
 viết bằng lời thường cho khách (Claude dùng nó để báo "có gì mới" đầu phiên); chi tiết kỹ thuật để sau.
 
-## 1.2.0
-
-Máy mới cài đặt chỉ bằng một cú bấm đúp, xong có sẵn biểu tượng "Sửa website" trên màn hình.
-
-- Bộ cài `cai-dat/cai-dat-mac.sh` (không cần admin) và `cai-dat/cai-dat-windows.ps1` (winget): Git, Node, GitHub CLI,
-  đăng nhập GitHub qua trình duyệt, lấy website về, npm install, Claude Code, plugin, lối tắt `claude --desktop`.
-- `scripts/tao-file-cai-dat.mjs`: tạo file vỏ `.command` / `.cmd` + hướng dẫn + `.zip` cho từng khách.
-
 ## 1.1.0
 
 Bắt đầu dễ hơn: Claude cho bạn bấm chọn việc muốn làm, tự nhắc việc còn dở; đổi ảnh thì chọn từ danh sách; nói "đăng" một lần là Claude tự đợi, tự đăng và kiểm tra trang thật giúp bạn.
