@@ -1,7 +1,7 @@
 ---
 name: sua-web
 description: Quy trình sửa nội dung website cho người không biết lập trình (chủ trang, marketing) bằng lời nói thường tiếng Việt. Dùng khi dự án có .claude/sua-web.json và người dùng muốn đổi chữ, giá, ảnh, màu, khối nội dung, FAQ, bài viết; hoặc nói "ổn rồi", "gửi đi", "đăng lên đi", "bỏ hết", "quay lại như cũ", "xem lại trang".
-allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git status*) Bash(git diff*) Bash(git log*) Bash(git pull*) Bash(git switch *) Bash(git checkout -b *) Bash(git add *) Bash(git commit *) Bash(git push -u origin *) Bash(git restore *) Bash(gh pr create *) Bash(gh pr view *) Bash(gh pr checks *) Bash(gh run view *) Bash(npm run *) Bash(npm install)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git status*) Bash(git diff*) Bash(git log*) Bash(git pull*) Bash(git switch *) Bash(git checkout -b *) Bash(git add *) Bash(git commit *) Bash(git push -u origin *) Bash(git restore *) Bash(gh pr create *) Bash(gh pr view *) Bash(gh pr checks *) Bash(gh run view *) Bash(gh run list *) Bash(npm run *) Bash(npm install)
 ---
 
 # Sửa website bằng lời nói thường
@@ -37,7 +37,7 @@ Khi phải chạy lệnh, nói lệnh đó để làm gì bằng một câu. Kh�
 | "bỏ hết", "làm lại từ đầu", "hủy" | Hỏi lại 1 lần: "Mình sẽ bỏ toàn bộ thay đổi chưa gửi, bạn chắc chứ?" → `git restore` đúng các file đã sửa (file mới tạo thì xóa đúng file đó). Không `reset --hard` |
 | "quay lại như hồi nãy" | Hỏi rõ mốc nào, chỉ hoàn tác phần đó |
 | "xem lại trang", "mở trang cho mình" | Mở lại khung xem thử (skill `sua-web:bat-dau`, mục mở preview) |
-| gửi / dán ảnh, "đổi ảnh" | Theo [tham-khao/them-anh.md](tham-khao/them-anh.md) |
+| gửi / dán ảnh, "đổi ảnh" | Đưa danh sách ảnh mới nhất cho bấm chọn, theo [tham-khao/them-anh.md](tham-khao/them-anh.md) |
 | việc thuộc vùng khóa (SEO, tracking, domain, đường dẫn trang…) | Không làm. Giải thích ngắn là phần này ảnh hưởng SEO / đo lường nên do người phụ trách kỹ thuật làm; đề nghị ghi lại yêu cầu để gửi họ. Không tìm cách lách |
 
 Người dùng chỉ vào một vùng trên trang mà không biết tên khối → tìm theo chữ đang hiển thị hoặc thuộc tính
@@ -60,12 +60,15 @@ Người dùng chỉ vào một vùng trên trang mà không biết tên khối 
 5. **Gửi lên** (khi người dùng đã đồng ý): commit (message tiếng Việt mô tả thay đổi) → `git push -u origin <nhánh>`
    → `gh pr create` vào nhánh chính, mô tả PR bằng lời thường. Báo người dùng:
    - "Mình đã gửi bản đề xuất" kèm link PR;
-   - link xem thử theo `linkXemThu` (thay `{nhanh}` bằng tên nhánh; có vài phút trễ; **chưa phải trang thật**);
+   - link xem thử theo `linkXemThu` (thay `{nhanh}` bằng tên nhánh; **chưa phải trang thật**). Link cần vài phút mới
+     sống: thử mở mỗi ~30 giây, tối đa ~5 phút, chỉ đưa link khi đã mở được; quá giờ thì đưa kèm câu "link có thể cần
+     thêm vài phút";
      `linkXemThu` trống thì lấy link xem thử từ bình luận/check của PR (`gh pr view --comments`, `gh pr checks`);
    - `nguoiDungTuDang` = true: "Trang thật chỉ đổi khi bạn bảo mình đăng. Xem thử ổn thì nói 'đăng đi' nhé."
    - `nguoiDungTuDang` = false: "Bạn gửi link xem thử cho {nguoiPhuTrach} để họ duyệt và đăng lên trang thật."
    - Nhắc 1 lần: gõ `/clear` hoặc mở phiên mới cho đợt thay đổi tiếp theo.
-6. **Đăng lên trang thật:** chỉ theo [tham-khao/dang-len.md](tham-khao/dang-len.md).
+6. **Đăng lên trang thật:** chỉ theo [tham-khao/dang-len.md](tham-khao/dang-len.md). Khách chỉ nói "đăng" một lần;
+   Claude tự đợi kiểm tra tự động, tự đăng (hộp xin phép vẫn hiện), tự xác nhận trên trang thật.
 
 ## Không bao giờ
 

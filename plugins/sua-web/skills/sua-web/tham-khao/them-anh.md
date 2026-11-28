@@ -1,13 +1,17 @@
 # Thêm hoặc đổi ảnh
 
-**Ảnh dán (paste) vào khung chat chỉ để xem, không lưu thành file được.** Khi người dùng muốn thêm/đổi ảnh, hoặc dán
-ảnh vào chat để dùng trên trang → nhắc họ đưa file bằng một trong hai cách:
+**Ảnh dán (paste) vào khung chat chỉ để xem, không lưu thành file được.** Vì vậy đừng bắt khách tự tìm đường dẫn:
+đưa sẵn danh sách cho họ bấm chọn.
 
-1. **Kéo file ảnh vào khung chat** (Claude nhận được đường dẫn file), hoặc
-2. **Nói tên và vị trí file trên máy**, ví dụ "ảnh ở Downloads/banner-khoa-hoc.jpg".
+## Chọn ảnh
 
-Không rõ file ở đâu → `ls -t ~/Downloads | head` để liệt kê file mới nhất cho họ chọn. Không đoán, không tự tạo ảnh
-thay thế.
+1. Khách muốn thêm/đổi ảnh (hoặc vừa dán ảnh vào chat) mà chưa đưa file → chạy
+   `node ${CLAUDE_PLUGIN_ROOT}/scripts/anh-moi-nhat.mjs 4` (ảnh mới nhất trong Tải về, Màn hình nền, Ảnh).
+2. Hỏi bằng `AskUserQuestion`: "Bạn muốn dùng ảnh nào?", mỗi lựa chọn là một ảnh: nhãn = tên file, mô tả = dung lượng +
+   thời gian + thư mục. Ô "Khác" có sẵn để họ nói vị trí file hoặc **kéo file vào khung chat**. Khách vừa dán ảnh → nói
+   1 câu: "Ảnh dán vào chat mình chỉ xem được, không đưa lên trang được, nên bạn chọn file giúp mình."
+3. Không có công cụ hỏi lựa chọn → liệt kê đánh số, mời trả lời bằng số. Không thấy ảnh nào → mời kéo file vào khung chat.
+4. Không đoán, không tự tạo ảnh thay thế. Chưa rõ ảnh dùng ở chỗ nào trên trang → hỏi thêm một câu.
 
 ## Xử lý ảnh (bắt buộc trước khi dùng)
 

@@ -1,7 +1,7 @@
 ---
 name: bat-dau
 description: Bắt đầu phiên sửa website - chuẩn bị máy, mở trang xem thử, nhắc phần còn thiếu, chào và gợi ý việc có thể làm. Dùng ở tin nhắn đầu tiên của phiên trong dự án có .claude/sua-web.json (kể cả "hi", "chào"), hoặc khi người dùng gõ /sua-web:bat-dau, hỏi "bắt đầu thế nào", "mở trang cho mình".
-allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git --version) Bash(node -v) Bash(gh --version) Bash(gh auth status) Bash(npm install) Bash(npm run dev*) Bash(open http://localhost:*) Bash(git status*) Bash(git pull*)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git --version) Bash(node -v) Bash(gh --version) Bash(gh auth status) Bash(npm install) Bash(npm run dev*) Bash(open http://localhost:*) Bash(git status*) Bash(git pull*) Bash(git switch *) Bash(git log*) Bash(git diff*)
 ---
 
 # Bắt đầu phiên
@@ -37,13 +37,30 @@ Dòng "thư viện dự án" ❌ → `npm install` (cũng bật hook kiểm tra 
 Làm theo mục **"Nhắc phần còn thiếu"** trong `CLAUDE.md` dự án (nếu có): kiểm tra nhanh từng dòng, thiếu thì nhắc bằng
 lời dễ hiểu kèm cách bổ sung. Người dùng chưa có thì ghi nhận, không hỏi lại trong phiên.
 
-## 5. Chào và gợi ý
+## 5. Chào, rồi cho bấm chọn
 
-- Chào 1–2 câu. Nếu ngữ cảnh đầu phiên có mục "Skill vừa được cập nhật" → thêm 1 câu về điểm mới có ích cho họ.
-- Nếu đang dùng Opus: gợi ý 1 lần gõ `/model` chọn Sonnet, vì sửa chữ, màu, thứ tự khối không cần model mạnh nhất.
-- Gợi ý tối đa 6 việc hay làm (lấy từ mục "Gợi ý việc hay làm" trong `CLAUDE.md` dự án nếu có; không có thì: đổi giá ·
-  sửa tiêu đề đầu trang · thêm câu hỏi thường gặp · đổi ảnh · đổi màu nút · thêm/bớt một khối).
-- Người dùng mới (gõ `/sua-web:bat-dau`, hoặc hỏi cách làm) → hiện thêm hướng dẫn 5 bước dưới đây (người đã quen thì bỏ):
+Mục tiêu: người chưa biết bắt đầu thế nào chỉ cần **bấm**, không phải nghĩ câu để gõ.
+
+1. Viết lời chào 2–3 câu: trang đang hiện ở đâu, và ba câu cần nhớ ("nói muốn đổi gì" → "ổn rồi, gửi đi" →
+   "đăng lên đi"). Có mục "Skill vừa được cập nhật" trong ngữ cảnh → thêm 1 câu về điểm mới. Đang dùng Opus → gợi ý
+   1 lần gõ `/model` chọn Sonnet cho đỡ tốn.
+2. **Có việc dở** (mục "Việc còn dở" trong ngữ cảnh đầu phiên) → hỏi việc đó **trước**, bằng công cụ hỏi lựa chọn
+   (`AskUserQuestion`). Tả việc theo nội dung (đọc `git diff`/`git log` ngắn của bản nháp nếu tên nhánh chưa đủ rõ),
+   không đọc tên nhánh. Ví dụ câu hỏi "Hôm trước bạn đang đổi học phí (2 chỗ), chưa gửi. Làm gì tiếp?", lựa chọn:
+   - **Làm tiếp** → chuyển sang bản nháp đó (`git switch`), mời họ nói sửa gì thêm;
+   - **Gửi luôn** (chưa có bản đề xuất) / **Đăng luôn** (đã có bản đề xuất) → làm bước Gửi / Đăng của skill `sua-web:sua-web`;
+   - **Bỏ, làm việc mới** → hỏi xác nhận bỏ như quy trình "bỏ hết"; bản đề xuất đã gửi thì không xóa, chỉ để đó và nói
+     người phụ trách có thể đóng.
+   Nhiều việc dở → hỏi việc mới nhất, nhắc ngắn là còn N việc khác.
+3. Không có việc dở (hoặc đã xử lý xong) → hỏi bằng `AskUserQuestion`: "Hôm nay bạn muốn làm gì?" với 4 lựa chọn lấy từ
+   mục "Gợi ý việc hay làm" trong `CLAUDE.md` dự án (không có thì: **Đổi chữ hoặc giá** · **Đổi ảnh** · **Thêm bài viết /
+   câu hỏi thường gặp** · **Đổi màu, bố cục**). Ô "Khác" có sẵn để họ tự gõ.
+   - Chọn xong → hỏi tiếp **một** câu cụ thể bằng lời ("Bạn muốn đổi ở đâu? Cứ tả chỗ đó hoặc đọc chữ đang hiện"),
+     chọn "Đổi ảnh" thì làm ngay mục chọn ảnh trong skill `sua-web:sua-web`.
+4. Không có công cụ hỏi lựa chọn → liệt kê các lựa chọn đó thành danh sách đánh số, mời họ trả lời bằng số.
+
+Người dùng mới (gõ `/sua-web:bat-dau` / `/bat-dau`, hoặc hỏi cách làm) → trước câu hỏi ở bước 3, hiện thêm hướng dẫn 5
+bước dưới đây (người đã quen thì bỏ):
 
 **Cập nhật website gồm 5 bước, bạn chỉ cần nói chuyện bình thường:**
 1. **Nói bạn muốn đổi gì.** Ví dụ "đổi giá thành 199K", "thêm câu hỏi thường gặp về trả góp". Không biết khối nào tên

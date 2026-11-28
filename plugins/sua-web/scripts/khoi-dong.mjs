@@ -1,43 +1,72 @@
 #!/usr/bin/env node
-// Hook SessionStart: chỉ chạy ở dự án đã bật plugin sua-web.
-// 1. Nạp cấu hình website (.claude/sua-web.json) + tình trạng bản nháp vào ngữ cảnh của Claude.
-// 2. Plugin vừa lên phiên bản mới so với lần trước ở dự án này → đưa phần ghi chú thay đổi để Claude báo người dùng 1 lần.
+// Hook SessionStart. Dự án không có .claude/sua-web.json → im lặng (plugin có thể bật ở phạm vi người dùng).
+// 1. Nạp cấu hình website + việc còn dở (bản nháp chưa gửi, bản đề xuất chưa đăng) vào ngữ cảnh của Claude.
+// 2. Plugin vừa lên phiên bản mới so với lần trước ở dự án này → đưa ghi chú thay đổi để Claude báo người dùng 1 lần.
 // Không bao giờ làm hỏng phiên: mọi lỗi đều bỏ qua.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { docCauHinh, thuMucDuAn } from './cau-hinh.mjs';
 
 const goc = process.env.CLAUDE_PLUGIN_ROOT ?? join(import.meta.dirname, '..');
 const duAn = thuMucDuAn();
 const thu = (fn, md) => { try { return fn(); } catch { return md; } };
-const git = (...a) => thu(() => execFileSync('git', a, { cwd: duAn, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(), '');
+const chay = (cmd, ...a) => thu(
+  () => execFileSync(cmd, a, { cwd: duAn, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 8000 }).trim(),
+  '',
+);
+
+const cauHinh = thu(() => docCauHinh(duAn), null);
+if (!cauHinh) process.exit(0);
 
 const phienBan = thu(() => JSON.parse(readFileSync(join(goc, '.claude-plugin', 'plugin.json'), 'utf8')).version, '?');
-const cauHinh = thu(() => docCauHinh(duAn), null);
-const dong = [];
+const MAIN = cauHinh.nhanhChinh;
+const dong = [
+  `# Website "${cauHinh.ten}" dùng plugin sua-web v${phienBan}`,
+  '- Tin nhắn đầu tiên của phiên (kể cả "hi", "chào") → làm theo skill `sua-web:bat-dau`.',
+  '- Mọi yêu cầu sửa nội dung / gửi / đăng / bỏ thay đổi → làm theo skill `sua-web:sua-web` (quy trình, cách nói chuyện, an toàn).',
+  '- Phần riêng của website này (sửa ở file nào, vùng khóa, quy tắc nội dung riêng) nằm trong CLAUDE.md của dự án; CLAUDE.md thắng nếu khác skill.',
+  `- Cấu hình: ${JSON.stringify(cauHinh)}`,
+];
 
-if (!cauHinh) {
+// ---- Việc còn dở ----
+const hienTai = chay('git', 'branch', '--show-current');
+const fileDo = chay('git', 'status', '--porcelain').split('\n').filter(Boolean).map((l) => l.slice(3));
+const prMo = thu(() => JSON.parse(chay('gh', 'pr', 'list', '--state', 'open', '--author', '@me',
+  '--json', 'number,headRefName,title,url') || '[]'), []);
+const nhanh = chay('git', 'for-each-ref', '--format=%(refname:short)', 'refs/heads').split('\n')
+  .filter((n) => n && n !== MAIN);
+
+const viecDo = [];
+for (const n of nhanh) {
+  const truoc = Number(chay('git', 'rev-list', '--count', `origin/${MAIN}..${n}`) || 0);
+  const pr = prMo.find((p) => p.headRefName === n);
+  const chuaDay = Number(chay('git', 'rev-list', '--count', `origin/${n}..${n}`) || (pr ? 0 : truoc));
+  const laHienTai = n === hienTai;
+  if (!truoc && !(laHienTai && fileDo.length)) continue; // nhánh rỗng hoặc đã đăng xong
+  const lanCuoi = chay('git', 'log', '-1', '--format=%cr', n);
+  const trangThai = pr
+    ? `đã gửi bản đề xuất #${pr.number} "${pr.title}", chưa đăng${chuaDay ? `; còn ${chuaDay} lần lưu chưa gửi` : ''}`
+    : truoc ? `${truoc} lần lưu, chưa gửi bản đề xuất` : 'chưa lưu lần nào';
+  viecDo.push(`  - bản nháp \`${n}\`${laHienTai ? ' (đang mở)' : ''}: ${trangThai}; sửa lần cuối ${lanCuoi || '?'}`
+    + (laHienTai && fileDo.length ? `; ${fileDo.length} file sửa chưa lưu: ${fileDo.slice(0, 5).join(', ')}` : ''));
+}
+if (hienTai === MAIN && fileDo.length) {
+  viecDo.push(`  - đang ở nhánh chính với ${fileDo.length} file sửa chưa lưu: ${fileDo.slice(0, 5).join(', ')} (phải chuyển sang bản nháp mới trước khi lưu)`);
+}
+dong.push(`- Đang ở nhánh \`${hienTai || '?'}\`.`);
+if (viecDo.length) {
   dong.push(
-    `Plugin sua-web v${phienBan} đang bật nhưng dự án chưa có .claude/sua-web.json.`,
-    'Nếu đây là website khách cần sửa bằng lời nói thường: người phụ trách kỹ thuật chạy /sua-web:khoi-tao để thiết lập. Không tự tạo khi chưa được yêu cầu.',
+    '- **Việc còn dở** (trong lời chào, hỏi người dùng làm tiếp / gửi luôn / bỏ bằng lời thường, tả theo nội dung thay đổi chứ không đọc tên nhánh):',
+    ...viecDo,
   );
 } else {
-  const nhanh = git('branch', '--show-current');
-  const soFileDo = git('status', '--porcelain').split('\n').filter(Boolean).length;
-  dong.push(
-    `# Website "${cauHinh.ten}" dùng plugin sua-web v${phienBan}`,
-    '- Tin nhắn đầu tiên của phiên (kể cả "hi", "chào") → làm theo skill `sua-web:bat-dau`.',
-    '- Mọi yêu cầu sửa nội dung / gửi / đăng / bỏ thay đổi → làm theo skill `sua-web:sua-web` (quy trình, cách nói chuyện, an toàn).',
-    '- Phần riêng của website này (sửa ở file nào, vùng khóa, quy tắc nội dung riêng) nằm trong CLAUDE.md của dự án; CLAUDE.md thắng nếu khác skill.',
-    `- Cấu hình: ${JSON.stringify(cauHinh)}`,
-    `- Hiện đang ở nhánh \`${nhanh || '?'}\`, ${soFileDo ? `${soFileDo} file có thay đổi chưa lưu` : 'không có thay đổi chưa lưu'}.`,
-  );
+  dong.push('- Không có việc dở.');
 }
 
-// Báo cập nhật: nhớ phiên bản đã báo theo từng dự án, trong thư mục dữ liệu bền của plugin.
+// ---- Báo cập nhật plugin ----
 const dataDir = process.env.CLAUDE_PLUGIN_DATA;
-if (dataDir && cauHinh) {
+if (dataDir) {
   const fileNho = join(dataDir, 'da-bao-phien-ban.json');
   const nho = thu(() => JSON.parse(readFileSync(fileNho, 'utf8')), {});
   const truoc = nho[duAn];
