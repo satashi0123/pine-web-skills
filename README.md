@@ -30,8 +30,7 @@ website). `.claude/sua-web.json` = vài thông số. Khi mâu thuẫn, `CLAUDE.m
 1. Trong repo khách, mở Claude Code (đã cài plugin trên máy mình), gõ `/sua-web:khoi-tao`. Skill tự tạo
    `.claude/sua-web.json`, gộp `settings.json`, rút gọn `CLAUDE.md`, thêm `HUONG-DAN.md`, rồi tạo PR.
 2. Merge PR. Mời tài khoản GitHub của khách vào repo website.
-3. Tạo bộ cài bấm đúp: `/sua-web:khoi-tao` đã làm ở bước 4 của nó; hoặc đứng trong repo khách chạy
-   `node <đường dẫn kho này>/plugins/sua-web/scripts/tao-file-cai-dat.mjs --ra ~/Desktop/bo-cai-dat-x`
+3. Tạo bộ cài bấm đúp (trong repo khách): `node plugins/sua-web/scripts/tao-file-cai-dat.mjs --ra ~/Desktop/bo-cai-dat-x`
    → gửi khách file `.zip`. Khách bấm đúp: tự cài Git, Node, GitHub CLI, Claude Code, plugin; đăng nhập GitHub qua trình
    duyệt; lấy website về `~/Website/<repo>`; tạo lối tắt **"Sửa website <tên>"** mở thẳng app Claude ở đúng thư mục.
 
