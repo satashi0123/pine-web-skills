@@ -11,6 +11,7 @@ pine-web-skills/                      ← repo này (marketplace "pine-web")
     ├── skills/khoi-tao/              /sua-web:khoi-tao  cho kỹ thuật: thiết lập repo khách mới
     ├── hooks/hooks.json              SessionStart: nạp cấu hình dự án, báo "có gì mới" khi lên bản mới
     ├── scripts/                      kiem-tra-may, don-nhanh, toi-uu-anh (dùng sharp của dự án), khoi-dong
+    ├── cai-dat/                      bộ cài bấm đúp (Mac .sh, Windows .ps1), tải về khi khách chạy file vỏ
     ├── mau/                          mẫu sua-web.json, settings.json, CLAUDE.md, HUONG-DAN.md, bat-dau.md
     └── CHANGELOG.md
 
@@ -28,8 +29,17 @@ website). `.claude/sua-web.json` = vài thông số. Khi mâu thuẫn, `CLAUDE.m
 
 1. Trong repo khách, mở Claude Code (đã cài plugin trên máy mình), gõ `/sua-web:khoi-tao`. Skill tự tạo
    `.claude/sua-web.json`, gộp `settings.json`, rút gọn `CLAUDE.md`, thêm `HUONG-DAN.md`, rồi tạo PR.
-2. Merge PR. Trên máy khách: mở Claude Code trong thư mục repo → bấm **Trust** → đồng ý cài `sua-web@pine-web`
-   (hoặc `/plugin` → Install). Mở lại Claude Code.
+2. Merge PR. Mời tài khoản GitHub của khách vào repo website.
+3. Tạo bộ cài bấm đúp (trong repo khách): `node plugins/sua-web/scripts/tao-file-cai-dat.mjs --ra ~/Desktop/bo-cai-dat-x`
+   → gửi khách file `.zip`. Khách bấm đúp: tự cài Git, Node, GitHub CLI, Claude Code, plugin; đăng nhập GitHub qua trình
+   duyệt; lấy website về `~/Website/<repo>`; tạo lối tắt **"Sửa website <tên>"** mở thẳng app Claude ở đúng thư mục.
+
+### Bộ cài bấm đúp
+
+File gửi khách chỉ là vỏ mỏng: mỗi lần chạy, nó tải `plugins/sua-web/cai-dat/cai-dat-mac.sh` / `cai-dat-windows.ps1`
+từ nhánh `main` của repo này. Sửa cách cài ở đây là mọi khách dùng bản mới, không cần gửi lại file.
+Thử không cài gì: `bash plugins/sua-web/cai-dat/cai-dat-mac.sh --repo <chủ/repo> --ten "<Tên>" --thu`.
+Bộ cài Mac không cần mật khẩu admin (Node qua nvm, GitHub CLI giải nén vào `~/.local`); Windows dùng winget (có thể hỏi UAC).
 
 Cài tay trên máy mình để phát triển:
 
