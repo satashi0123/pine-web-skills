@@ -30,7 +30,6 @@
       "Bash(gh run view *)",
       "Bash(npm install)",
       "Bash(npm run *)",
-      "Bash(curl -s -o /dev/null -w * http://localhost:*)",
       "Bash(open http://localhost:*)"
     ],
     "deny": [

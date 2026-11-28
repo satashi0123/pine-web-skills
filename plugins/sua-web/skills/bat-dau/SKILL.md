@@ -1,7 +1,7 @@
 ---
 name: bat-dau
 description: Bắt đầu phiên sửa website - chuẩn bị máy, mở trang xem thử, nhắc phần còn thiếu, chào và gợi ý việc có thể làm. Dùng ở tin nhắn đầu tiên của phiên trong dự án có .claude/sua-web.json (kể cả "hi", "chào"), hoặc khi người dùng gõ /sua-web:bat-dau, hỏi "bắt đầu thế nào", "mở trang cho mình".
-allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git --version) Bash(node -v) Bash(gh --version) Bash(gh auth status) Bash(npm install) Bash(npm run dev*) Bash(curl -s -o /dev/null -w * http://localhost:*) Bash(open http://localhost:*) Bash(git status*) Bash(git pull*)
+allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git --version) Bash(node -v) Bash(gh --version) Bash(gh auth status) Bash(npm install) Bash(npm run dev*) Bash(open http://localhost:*) Bash(git status*) Bash(git pull*)
 ---
 
 # Bắt đầu phiên
