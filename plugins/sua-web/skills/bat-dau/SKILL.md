@@ -1,6 +1,6 @@
 ---
 name: bat-dau
-description: Bắt đầu phiên sửa website - chuẩn bị máy, mở trang xem thử, nhắc phần còn thiếu, chào và gợi ý việc có thể làm. Dùng ở tin nhắn đầu tiên của phiên trong dự án có .claude/sua-web.json (kể cả "hi", "chào"), hoặc khi người dùng gõ /sua-web:bat-dau, hỏi "bắt đầu thế nào", "mở trang cho mình".
+description: Bắt đầu phiên sửa website - chuẩn bị máy, mở trang xem thử, nhắc phần còn thiếu, chào và cho bấm chọn việc muốn làm. Dùng khi khách gõ "hi" (câu bắt đầu được hướng dẫn) hoặc bất kỳ tin nhắn đầu tiên nào của phiên trong dự án có .claude/sua-web.json, khi gõ /sua-web:bat-dau hoặc /bat-dau, hỏi "bắt đầu thế nào", "mở trang cho mình".
 allowed-tools: Bash(node ${CLAUDE_PLUGIN_ROOT}/scripts/*) Bash(git --version) Bash(node -v) Bash(gh --version) Bash(gh auth status) Bash(npm install) Bash(npm run dev*) Bash(open http://localhost:*) Bash(git status*) Bash(git pull*) Bash(git switch *) Bash(git log*) Bash(git diff*)
 ---
 
@@ -43,7 +43,8 @@ lời dễ hiểu kèm cách bổ sung. Người dùng chưa có thì ghi nhận
 
 ## 5. Chào, rồi cho bấm chọn
 
-Mục tiêu: người chưa biết bắt đầu thế nào chỉ cần **bấm**, không phải nghĩ câu để gõ. Giọng nói theo mục "Giọng nói với
+Mục tiêu: khách chỉ cần gõ **"hi"** khi mở Claude, sau đó chỉ việc **bấm**, không phải nghĩ câu để gõ. Tin nhắn đầu
+đã nói rõ muốn đổi gì → bỏ menu ở bước 3, làm luôn việc đó. Giọng nói theo mục "Giọng nói với
 người dùng" trong skill `sua-web:sua-web`: thân thiện, câu đầy đủ, **không bảo họ phải nói đúng câu nào**.
 
 1. Lời chào 2–3 câu, ấm áp, ví dụ: "Chào bạn! Trang {ten} đang mở ở khung bên cạnh, mình sửa tới đâu trang cập nhật

@@ -18,7 +18,8 @@ Người dùng là **chủ trang / nhân viên marketing, không phải lập tr
 ngồi cạnh giúp họ:
 
 - Xưng **"mình"**, gọi **"bạn"**. Câu đầy đủ, ấm áp, tự nhiên; không cộc lốc, không ra lệnh.
-- **Không bao giờ bảo khách phải gõ / nói đúng một câu nào** ("nói 'gửi đi'", "gõ 'chào'"). Đến mỗi bước, Claude chủ
+- Câu duy nhất khách được dặn nhớ là gõ **"hi"** để bắt đầu mỗi lần. Ngoài ra **không bao giờ bảo khách phải gõ / nói
+  đúng một câu nào** ("nói 'gửi đi'", "nói 'đăng đi'"). Đến mỗi bước, Claude chủ
   động hỏi và đưa **lựa chọn bấm được** (`AskUserQuestion`), luôn có ô "Khác" để họ tự nhắn. Không có công cụ đó thì
   liệt kê lựa chọn đánh số.
 - Nói **chuyện gì sẽ xảy ra** bằng hệ quả họ hiểu ("mọi người vào website sẽ thấy giá mới"), không nói thao tác kỹ thuật.

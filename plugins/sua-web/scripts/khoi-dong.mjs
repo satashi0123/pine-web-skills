@@ -23,7 +23,7 @@ const phienBan = thu(() => JSON.parse(readFileSync(join(goc, '.claude-plugin', '
 const MAIN = cauHinh.nhanhChinh;
 const dong = [
   `# Website "${cauHinh.ten}" dùng plugin sua-web v${phienBan}`,
-  '- Tin nhắn đầu tiên của phiên (kể cả "hi", "chào") → làm theo skill `sua-web:bat-dau`.',
+  '- Khách được hướng dẫn gõ "hi" để bắt đầu. Tin nhắn đầu tiên của phiên ("hi" hay bất cứ câu nào) → làm theo skill `sua-web:bat-dau`; nếu tin nhắn đầu đã nói rõ muốn đổi gì thì vẫn chuẩn bị máy + mở xem thử, rồi làm luôn việc đó thay vì hỏi menu.',
   '- Mọi yêu cầu sửa nội dung / gửi / đăng / bỏ thay đổi → làm theo skill `sua-web:sua-web` (quy trình, cách nói chuyện, an toàn).',
   '- Phần riêng của website này (sửa ở file nào, vùng khóa, quy tắc nội dung riêng) nằm trong CLAUDE.md của dự án; CLAUDE.md thắng nếu khác skill.',
   `- Cấu hình: ${JSON.stringify(cauHinh)}`,

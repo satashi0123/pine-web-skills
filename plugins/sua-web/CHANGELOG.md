@@ -3,6 +3,13 @@
 Mỗi bản phát hành: tăng `version` trong `.claude-plugin/plugin.json` **và** thêm mục ở đầu file này. Dòng đầu mỗi mục
 viết bằng lời thường cho khách (Claude dùng nó để báo "có gì mới" đầu phiên); chi tiết kỹ thuật để sau.
 
+## 1.2.1
+
+Mỗi lần muốn cập nhật website, bạn chỉ cần mở Claude và gõ "hi", mình sẽ hướng dẫn từng bước.
+
+- "hi" là câu bắt đầu được dặn trong hướng dẫn; bat-dau kích hoạt với "hi" hoặc bất kỳ tin nhắn đầu tiên nào.
+- Tin nhắn đầu đã nói rõ muốn đổi gì → chuẩn bị máy rồi làm luôn, không hỏi menu.
+
 ## 1.2.0
 
 Mình nói chuyện với bạn thân thiện hơn: bạn không cần nhớ câu lệnh nào, đến mỗi bước mình sẽ hỏi và bạn chỉ việc bấm chọn.

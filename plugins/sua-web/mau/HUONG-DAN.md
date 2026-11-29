@@ -1,15 +1,15 @@
 # Sửa website {ten} cùng Claude
 
-Bạn không cần biết lập trình, cũng không cần nhớ câu lệnh nào. Cứ nhắn cho Claude như nhắn cho một đồng nghiệp;
-đến mỗi bước Claude sẽ hỏi lại, bạn chỉ việc bấm chọn.
+Bạn không cần biết lập trình. Chỉ cần nhớ một điều: **mở Claude và gõ "hi"**. Từ đó Claude hướng dẫn từng bước, bạn
+chỉ việc bấm chọn hoặc nhắn như nhắn cho một đồng nghiệp.
 
 Máy đã được bên kỹ thuật cài sẵn. Nếu Claude báo máy thiếu gì, bạn chỉ cần chuyển tin nhắn Claude soạn sẵn cho bên kỹ thuật.
 
 ## Bắt đầu
 
-Mở app Claude, vào tab **Code**, chọn thư mục website, rồi nhắn bất cứ điều gì, ví dụ "Mình muốn sửa website".
-Claude sẽ mở trang ở khung bên cạnh và hỏi bạn muốn thay đổi gì. Nếu lần trước còn việc làm dở, Claude sẽ nhắc để bạn
-chọn làm tiếp hay thôi.
+Mỗi lần có nội dung muốn cập nhật: mở app Claude, vào tab **Code**, chọn thư mục website, rồi gõ **hi**.
+Claude sẽ chào bạn, mở trang ở khung bên cạnh và hướng dẫn từng bước, bắt đầu bằng câu hỏi bạn muốn thay đổi gì.
+Nếu lần trước còn việc làm dở, Claude sẽ nhắc để bạn chọn làm tiếp hay thôi.
 
 ## Kể cho Claude muốn đổi gì
 
