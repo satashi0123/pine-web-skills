@@ -9,7 +9,7 @@
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/anh-moi-nhat.mjs 4` (ảnh mới nhất trong Tải về, Màn hình nền, Ảnh).
 2. Hỏi bằng `AskUserQuestion`: "Bạn muốn dùng ảnh nào?", mỗi lựa chọn là một ảnh: nhãn = tên file, mô tả = dung lượng +
    thời gian + thư mục. Ô "Khác" có sẵn để họ nói vị trí file hoặc **kéo file vào khung chat**. Khách vừa dán ảnh → nói
-   1 câu: "Ảnh dán vào chat mình chỉ xem được, không đưa lên trang được, nên bạn chọn file giúp mình."
+   1 câu: "Ảnh bạn dán vào đây mình chỉ xem được thôi, chưa đưa lên trang được. Bạn chọn giúp mình file ảnh trên máy nhé."
 3. Không có công cụ hỏi lựa chọn → liệt kê đánh số, mời trả lời bằng số. Không thấy ảnh nào → mời kéo file vào khung chat.
 4. Không đoán, không tự tạo ảnh thay thế. Chưa rõ ảnh dùng ở chỗ nào trên trang → hỏi thêm một câu.
 

@@ -3,6 +3,15 @@
 Mỗi bản phát hành: tăng `version` trong `.claude-plugin/plugin.json` **và** thêm mục ở đầu file này. Dòng đầu mỗi mục
 viết bằng lời thường cho khách (Claude dùng nó để báo "có gì mới" đầu phiên); chi tiết kỹ thuật để sau.
 
+## 1.2.0
+
+Mình nói chuyện với bạn thân thiện hơn: bạn không cần nhớ câu lệnh nào, đến mỗi bước mình sẽ hỏi và bạn chỉ việc bấm chọn.
+
+- Mục "Giọng nói với người dùng" trong skill sua-web: xưng mình–bạn, câu đầy đủ, không bảo khách nói đúng câu nào; bảng câu nên tránh → nên nói.
+- Từ ngữ mới: "bản xem thử" (thay bản đề xuất), "đưa lên website chính thức" (thay đăng lên trang thật).
+- Sau mỗi lần sửa và sau khi có bản xem thử, Claude hỏi bằng nút bấm; nút "Đưa lên website luôn" là lời xác nhận, không hỏi lại.
+- Lời chào và lời giới thiệu cho người mới viết lại theo giọng mới.
+
 ## 1.1.1
 
 Nếu máy thiếu công cụ, Claude soạn sẵn tin nhắn để bạn gửi bên kỹ thuật, bạn không phải tự cài gì.

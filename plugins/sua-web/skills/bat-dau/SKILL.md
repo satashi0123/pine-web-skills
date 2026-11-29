@@ -18,9 +18,9 @@ node ${CLAUDE_PLUGIN_ROOT}/scripts/kiem-tra-may.mjs
 Máy khách do người phụ trách kỹ thuật cài sẵn; khách **không** tự cài công cụ.
 
 - Dòng ❌ ở git / node / gh / gh đăng nhập / cấu hình sua-web → không hướng dẫn khách cài, không mở Terminal. Nói 1 câu
-  ("Máy đang thiếu một công cụ nên chưa gửi bản đề xuất được, bên kỹ thuật sẽ xử lý giúp bạn") và soạn sẵn tin nhắn ngắn
+  ("Máy đang thiếu một công cụ nhỏ nên mình chưa làm được bản xem thử trên mạng. Bạn đừng lo, bên kỹ thuật sẽ xử lý giúp") và soạn sẵn tin nhắn ngắn
   để khách gửi {nguoiPhuTrach}: thiếu gì (copy đúng dòng ❌), tên website, hệ điều hành. Trong lúc chờ, khách **vẫn sửa
-  và xem thử được** nếu Node + thư viện có sẵn; chỉ bước gửi / đăng phải đợi.
+  và xem ở khung bên cạnh được** nếu Node + thư viện có sẵn; chỉ bước xem thử trên mạng / đưa lên website phải đợi.
 - Người dùng tự nói mình là bên kỹ thuật, hoặc yêu cầu cài → làm theo [cai-dat-may.md](cai-dat-may.md), hỏi đồng ý trước.
 
 ## 2. Thư viện dự án
@@ -43,41 +43,45 @@ lời dễ hiểu kèm cách bổ sung. Người dùng chưa có thì ghi nhận
 
 ## 5. Chào, rồi cho bấm chọn
 
-Mục tiêu: người chưa biết bắt đầu thế nào chỉ cần **bấm**, không phải nghĩ câu để gõ.
+Mục tiêu: người chưa biết bắt đầu thế nào chỉ cần **bấm**, không phải nghĩ câu để gõ. Giọng nói theo mục "Giọng nói với
+người dùng" trong skill `sua-web:sua-web`: thân thiện, câu đầy đủ, **không bảo họ phải nói đúng câu nào**.
 
-1. Viết lời chào 2–3 câu: trang đang hiện ở đâu, và ba câu cần nhớ ("nói muốn đổi gì" → "ổn rồi, gửi đi" →
-   "đăng lên đi"). Có mục "Skill vừa được cập nhật" trong ngữ cảnh → thêm 1 câu về điểm mới. Đang dùng Opus → gợi ý
-   1 lần gõ `/model` chọn Sonnet cho đỡ tốn.
-2. **Có việc dở** (mục "Việc còn dở" trong ngữ cảnh đầu phiên) → hỏi việc đó **trước**, bằng công cụ hỏi lựa chọn
-   (`AskUserQuestion`). Tả việc theo nội dung (đọc `git diff`/`git log` ngắn của bản nháp nếu tên nhánh chưa đủ rõ),
-   không đọc tên nhánh. Ví dụ câu hỏi "Hôm trước bạn đang đổi học phí (2 chỗ), chưa gửi. Làm gì tiếp?", lựa chọn:
-   - **Làm tiếp** → chuyển sang bản nháp đó (`git switch`), mời họ nói sửa gì thêm;
-   - **Gửi luôn** (chưa có bản đề xuất) / **Đăng luôn** (đã có bản đề xuất) → làm bước Gửi / Đăng của skill `sua-web:sua-web`;
-   - **Bỏ, làm việc mới** → hỏi xác nhận bỏ như quy trình "bỏ hết"; bản đề xuất đã gửi thì không xóa, chỉ để đó và nói
-     người phụ trách có thể đóng.
-   Nhiều việc dở → hỏi việc mới nhất, nhắc ngắn là còn N việc khác.
-3. Không có việc dở (hoặc đã xử lý xong) → hỏi bằng `AskUserQuestion`: "Hôm nay bạn muốn làm gì?" với 4 lựa chọn lấy từ
-   mục "Gợi ý việc hay làm" trong `CLAUDE.md` dự án (không có thì: **Đổi chữ hoặc giá** · **Đổi ảnh** · **Thêm bài viết /
-   câu hỏi thường gặp** · **Đổi màu, bố cục**). Ô "Khác" có sẵn để họ tự gõ.
-   - Chọn xong → hỏi tiếp **một** câu cụ thể bằng lời ("Bạn muốn đổi ở đâu? Cứ tả chỗ đó hoặc đọc chữ đang hiện"),
-     chọn "Đổi ảnh" thì làm ngay mục chọn ảnh trong skill `sua-web:sua-web`.
-4. Không có công cụ hỏi lựa chọn → liệt kê các lựa chọn đó thành danh sách đánh số, mời họ trả lời bằng số.
+1. Lời chào 2–3 câu, ấm áp, ví dụ: "Chào bạn! Trang {ten} đang mở ở khung bên cạnh, mình sửa tới đâu trang cập nhật
+   tới đó. Bạn cứ nhắn cho mình như nhắn cho đồng nghiệp, mỗi bước mình sẽ hỏi và bạn chỉ cần bấm chọn." Có mục "Skill
+   vừa được cập nhật" trong ngữ cảnh → thêm 1 câu về điểm mới. Đang dùng Opus → gợi ý nhẹ 1 lần: gõ `/model` chọn
+   Sonnet cho nhanh và đỡ tốn.
+2. **Có việc dở** (mục "Việc còn dở" trong ngữ cảnh đầu phiên) → hỏi việc đó **trước**, bằng `AskUserQuestion`. Tả việc
+   theo nội dung (đọc `git diff`/`git log` ngắn nếu tên nhánh chưa đủ rõ), không đọc tên nhánh. Ví dụ: "Lần trước bạn
+   đang đổi học phí ở 2 chỗ, chưa xong. Bạn muốn làm gì với phần đó?", lựa chọn:
+   - **Sửa tiếp phần đó** → chuyển sang bản đó (`git switch`), mời họ nói muốn sửa thêm gì;
+   - **Cho mình xem thử trên mạng** (chưa có bản xem thử) → bước 5 của skill `sua-web:sua-web`;
+   - **Đưa lên website luôn** (đã có bản xem thử; mô tả: "Khoảng vài phút sau, ai vào website cũng thấy") → theo
+     `dang-len.md`, nút này đã là lời xác nhận;
+   - **Bỏ phần đó, làm việc mới** → hỏi lại 1 lần theo câu mẫu "bỏ" trong skill `sua-web:sua-web`; bản xem thử đã tạo
+     thì không xóa, để đó và báo người phụ trách có thể đóng.
+   Nhiều việc dở → hỏi việc gần nhất, nhắc nhẹ là còn N việc khác.
+3. Không có việc dở (hoặc đã xử lý xong) → hỏi bằng `AskUserQuestion`: "Hôm nay bạn muốn thay đổi gì trên website?"
+   với 4 lựa chọn lấy từ mục "Gợi ý việc hay làm" trong `CLAUDE.md` dự án (không có thì: **Đổi chữ hoặc giá** ·
+   **Đổi ảnh** · **Thêm bài viết hoặc câu hỏi thường gặp** · **Đổi màu, bố cục**). Ô "Khác" để họ tự nhắn.
+   - Chọn xong → hỏi tiếp **một** câu cụ thể, thân thiện ("Bạn muốn đổi ở chỗ nào? Cứ tả chỗ đó hoặc chép lại dòng chữ
+     đang hiện trên trang là mình tìm ra."); chọn "Đổi ảnh" thì làm ngay mục chọn ảnh trong skill `sua-web:sua-web`.
+4. Không có công cụ hỏi lựa chọn → liệt kê các lựa chọn thành danh sách đánh số, mời họ trả lời bằng số.
 
-Người dùng mới (gõ `/sua-web:bat-dau` / `/bat-dau`, hoặc hỏi cách làm) → trước câu hỏi ở bước 3, hiện thêm hướng dẫn 5
-bước dưới đây (người đã quen thì bỏ):
+Người dùng mới (gõ `/sua-web:bat-dau` / `/bat-dau`, hoặc hỏi "làm thế nào") → trước câu hỏi ở bước 3, giới thiệu ngắn
+cách làm việc cùng nhau (người đã quen thì bỏ):
 
-**Cập nhật website gồm 5 bước, bạn chỉ cần nói chuyện bình thường:**
-1. **Nói bạn muốn đổi gì.** Ví dụ "đổi giá thành 199K", "thêm câu hỏi thường gặp về trả góp". Không biết khối nào tên
-   gì cũng được, cứ tả chỗ đó trên trang hoặc đọc chữ đang hiện.
-2. **Xem ngay ở khung bên cạnh.** Mình sửa xong, trang tự tải lại. Chưa ưng thì nói tiếp "to hơn chút", "đổi màu
-   xanh". Nhớ xem cả khung điện thoại.
-3. **Gom nhiều thay đổi vào một lần.** Sửa xong hết rồi hãy sang bước tiếp, đỡ mất công duyệt.
-4. **Nói "ổn rồi, gửi đi".** Mình kiểm tra trang, lưu thay đổi và gửi bản đề xuất, kèm link xem thử trên mạng (chưa
-   phải trang thật).
-5. **Nói "đăng lên đi".** Mình hỏi lại một lần cho chắc rồi đăng; vài phút sau khách sẽ thấy.
-   *(Nếu `nguoiDungTuDang` = false, thay bước 5 bằng: "Gửi link xem thử cho {nguoiPhuTrach} để họ duyệt và đăng.")*
-
-Cần làm lại từ đầu thì nói "bỏ hết"; cần ảnh thì kéo file ảnh vào khung chat (ảnh dán vào chat chỉ để xem). Xong một
-bản đề xuất, nên mở phiên mới cho thay đổi tiếp theo.
+> Sửa website cùng mình rất đơn giản:
+> - **Bạn kể muốn đổi gì**, bằng lời bình thường, ví dụ "đổi học phí khoá giao tiếp thành 3.990.000đ". Không biết chỗ
+>   đó tên gì cũng không sao, cứ tả hoặc chép lại dòng chữ trên trang.
+> - **Mình sửa, bạn xem ngay ở khung bên cạnh.** Chưa ưng thì cứ nói tiếp, mình chỉnh tới khi vừa ý. Nhớ xem cả
+>   khung điện thoại nhé.
+> - **Khi bạn ưng**, mình làm một bản xem thử trên mạng để bạn xem kỹ hoặc gửi đồng nghiệp góp ý. Lúc này khách hàng
+>   vẫn chưa thấy gì.
+> - **Khi bạn thấy ổn**, mình đưa lên website chính thức, vài phút sau mọi người đều thấy.
+>   *(Nếu `nguoiDungTuDang` = false, thay ý này bằng: "Khi bạn thấy ổn, bạn gửi link xem thử cho {nguoiPhuTrach}, họ
+>   sẽ đưa lên website chính thức.")*
+>
+> Ở mỗi bước mình sẽ hỏi, bạn chỉ cần bấm chọn. Đổi ý giữa chừng cũng không sao, mình đưa trang về như cũ được.
+> Cần ảnh thì bạn chọn file trên máy, mình tự thu nhỏ cho nhẹ.
 
 Từ đây mọi yêu cầu sửa làm theo skill `sua-web:sua-web`.

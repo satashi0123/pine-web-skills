@@ -46,8 +46,8 @@ for (const n of nhanh) {
   if (!truoc && !(laHienTai && fileDo.length)) continue; // nhánh rỗng hoặc đã đăng xong
   const lanCuoi = chay('git', 'log', '-1', '--format=%cr', n);
   const trangThai = pr
-    ? `đã gửi bản đề xuất #${pr.number} "${pr.title}", chưa đăng${chuaDay ? `; còn ${chuaDay} lần lưu chưa gửi` : ''}`
-    : truoc ? `${truoc} lần lưu, chưa gửi bản đề xuất` : 'chưa lưu lần nào';
+    ? `đã có bản xem thử (PR #${pr.number} "${pr.title}") nhưng chưa đưa lên website${chuaDay ? `; còn ${chuaDay} lần lưu chưa đưa vào bản xem thử` : ''}`
+    : truoc ? `${truoc} lần lưu, chưa làm bản xem thử` : 'chưa lưu lần nào';
   viecDo.push(`  - bản nháp \`${n}\`${laHienTai ? ' (đang mở)' : ''}: ${trangThai}; sửa lần cuối ${lanCuoi || '?'}`
     + (laHienTai && fileDo.length ? `; ${fileDo.length} file sửa chưa lưu: ${fileDo.slice(0, 5).join(', ')}` : ''));
 }
@@ -57,7 +57,7 @@ if (hienTai === MAIN && fileDo.length) {
 dong.push(`- Đang ở nhánh \`${hienTai || '?'}\`.`);
 if (viecDo.length) {
   dong.push(
-    '- **Việc còn dở** (trong lời chào, hỏi người dùng làm tiếp / gửi luôn / bỏ bằng lời thường, tả theo nội dung thay đổi chứ không đọc tên nhánh):',
+    '- **Việc còn dở** (trong lời chào, hỏi người dùng muốn làm gì với phần đó bằng nút bấm, tả theo nội dung thay đổi chứ không đọc tên nhánh hay số PR):',
     ...viecDo,
   );
 } else {
