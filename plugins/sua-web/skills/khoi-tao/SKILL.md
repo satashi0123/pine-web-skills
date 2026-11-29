@@ -34,8 +34,9 @@ Người chạy lệnh này là **người phụ trách kỹ thuật**, nói chu
 5. Lệnh cũ trong repo trùng chức năng plugin (`.claude/commands/bat-dau.md`, `scripts/don-nhanh.mjs`,
    `scripts/toi-uu-anh.mjs`): thay `bat-dau.md` bằng bản rút gọn trong `${CLAUDE_PLUGIN_ROOT}/mau/bat-dau.md` (để khách
    vẫn gõ `/bat-dau` được); script cũ hỏi người phụ trách giữ hay xóa (CI/README có thể đang dùng — `grep` trước).
-6. `HUONG-DAN.md` cho khách: tạo theo `${CLAUDE_PLUGIN_ROOT}/mau/HUONG-DAN.md` nếu chưa có, thay `{ten}`; chỉnh phần
-   "Khi đã ưng ý" theo `nguoiDungTuDang`.
+6. Không cần file hướng dẫn riêng cho khách: skill `sua-web:huong-dan` trình bày ngay trong khung chat. Thay vào đó,
+   điền mục "Gợi ý việc hay làm" trong `CLAUDE.md` (gợi ý ngắn + vài câu mẫu có tên khoá học / khối thật của website).
+   Repo cũ còn `HUONG-DAN.md` → hỏi người phụ trách rồi xóa, chuyển câu mẫu riêng vào `CLAUDE.md`.
 
 ## 3. Kiểm tra
 

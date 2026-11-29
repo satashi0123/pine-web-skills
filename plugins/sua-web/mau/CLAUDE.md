@@ -36,4 +36,8 @@ trong lúc đó vẫn tuân thủ vùng khóa bên dưới và không commit/pus
 
 ## Gợi ý việc hay làm
 
-<!-- Tối đa 6 ý ngắn, dùng ở lời chào đầu phiên. -->
+<!-- Gợi ý: tối đa 6 ý ngắn, dùng làm nút bấm ở lời chào đầu phiên. -->
+
+Câu mẫu (skill sua-web:huong-dan dùng khi khách hỏi cách dùng):
+
+<!-- 4–8 câu khách hay nói, có tên khoá học / khối thật của website, ví dụ "Đổi học phí khoá … thành …". -->

@@ -3,6 +3,14 @@
 Mỗi bản phát hành: tăng `version` trong `.claude-plugin/plugin.json` **và** thêm mục ở đầu file này. Dòng đầu mỗi mục
 viết bằng lời thường cho khách (Claude dùng nó để báo "có gì mới" đầu phiên); chi tiết kỹ thuật để sau.
 
+## 1.3.0
+
+Muốn biết cách dùng, bạn cứ hỏi mình ngay trong khung chat, ví dụ "chỉ mình cách dùng" hay "mình sửa được những gì".
+
+- Skill mới `huong-dan`: thay cho file HUONG-DAN.md riêng của từng website; câu mẫu riêng lấy từ "Gợi ý việc hay làm" trong CLAUDE.md dự án.
+- bat-dau: phần giới thiệu người mới dùng chung nội dung với `huong-dan`.
+- Bỏ `mau/HUONG-DAN.md`; `khoi-tao` không tạo file hướng dẫn nữa.
+
 ## 1.2.1
 
 Mỗi lần muốn cập nhật website, bạn chỉ cần mở Claude và gõ "hi", mình sẽ hướng dẫn từng bước.

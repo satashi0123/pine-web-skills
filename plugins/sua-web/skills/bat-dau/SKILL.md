@@ -68,21 +68,7 @@ người dùng" trong skill `sua-web:sua-web`: thân thiện, câu đầy đủ,
      đang hiện trên trang là mình tìm ra."); chọn "Đổi ảnh" thì làm ngay mục chọn ảnh trong skill `sua-web:sua-web`.
 4. Không có công cụ hỏi lựa chọn → liệt kê các lựa chọn thành danh sách đánh số, mời họ trả lời bằng số.
 
-Người dùng mới (gõ `/sua-web:bat-dau` / `/bat-dau`, hoặc hỏi "làm thế nào") → trước câu hỏi ở bước 3, giới thiệu ngắn
-cách làm việc cùng nhau (người đã quen thì bỏ):
-
-> Sửa website cùng mình rất đơn giản:
-> - **Bạn kể muốn đổi gì**, bằng lời bình thường, ví dụ "đổi học phí khoá giao tiếp thành 3.990.000đ". Không biết chỗ
->   đó tên gì cũng không sao, cứ tả hoặc chép lại dòng chữ trên trang.
-> - **Mình sửa, bạn xem ngay ở khung bên cạnh.** Chưa ưng thì cứ nói tiếp, mình chỉnh tới khi vừa ý. Nhớ xem cả
->   khung điện thoại nhé.
-> - **Khi bạn ưng**, mình làm một bản xem thử trên mạng để bạn xem kỹ hoặc gửi đồng nghiệp góp ý. Lúc này khách hàng
->   vẫn chưa thấy gì.
-> - **Khi bạn thấy ổn**, mình đưa lên website chính thức, vài phút sau mọi người đều thấy.
->   *(Nếu `nguoiDungTuDang` = false, thay ý này bằng: "Khi bạn thấy ổn, bạn gửi link xem thử cho {nguoiPhuTrach}, họ
->   sẽ đưa lên website chính thức.")*
->
-> Ở mỗi bước mình sẽ hỏi, bạn chỉ cần bấm chọn. Đổi ý giữa chừng cũng không sao, mình đưa trang về như cũ được.
-> Cần ảnh thì bạn chọn file trên máy, mình tự thu nhỏ cho nhẹ.
+Người dùng mới (gõ `/sua-web:bat-dau` / `/bat-dau`, nói mới dùng lần đầu, hoặc hỏi "làm thế nào") → trước câu hỏi ở
+bước 3, trình bày phần **Tổng quan** của skill `sua-web:huong-dan` (người đã quen thì bỏ).
 
 Từ đây mọi yêu cầu sửa làm theo skill `sua-web:sua-web`.
